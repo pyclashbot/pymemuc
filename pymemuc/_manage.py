@@ -360,7 +360,8 @@ def set_configuration_vm(
 
     :param config_key: Configuration key
     :type config_key: ConfigKeys
-    :param config_value: Configuration value
+    :param config_value: Configuration value. Multi-token key values are split on whitespace and forwarded as
+        separate arguments, for example for ``geometry`` and ``custom_resolution``; others are unchanged.
     :type config_value: str
     :param vm_index: VM index. Defaults to None.
     :type vm_index: int, optional
