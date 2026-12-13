@@ -50,7 +50,7 @@ docs = [
   "sphinx-intl>=2.3.0",
 ]
 tests = [
-  "twine>=6.0.0",
+  "twine>=7.0.0",
 ]
 
 [tool.ruff]
