@@ -18,6 +18,9 @@ if TYPE_CHECKING:
     from ._types import ConfigKeys, VMInfo
 
 
+_MULTI_ARG_CONFIG_KEYS: frozenset[str] = frozenset({"custom_resolution", "geometry"})
+
+
 @retryable
 def create_vm(self: PyMemuc, vm_version: Literal["76", "96"] = "96") -> int:
     """Create a new VM.
@@ -360,7 +363,8 @@ def set_configuration_vm(
 
     :param config_key: Configuration key
     :type config_key: ConfigKeys
-    :param config_value: Configuration value
+    :param config_value: Configuration value. Values for ``geometry`` and ``custom_resolution`` are split on
+        whitespace and passed as separate arguments; values for all other keys are passed through unchanged.
     :type config_value: str
     :param vm_index: VM index. Defaults to None.
     :type vm_index: int, optional
@@ -370,11 +374,11 @@ def set_configuration_vm(
     :return: True if the vm configuration was set successfully
     :rtype: Literal[True]
     """
-    config_values = config_value.split()
+    config_value_args = config_value.split() if config_key in _MULTI_ARG_CONFIG_KEYS else [config_value]
     if vm_index is not None:
-        status, output = self.memuc_run(["-i", str(vm_index), "setconfigex", config_key, *config_values])
+        status, output = self.memuc_run(["-i", str(vm_index), "setconfigex", config_key, *config_value_args])
     elif vm_name is not None:
-        status, output = self.memuc_run(["-n", vm_name, "setconfigex", config_key, *config_values])
+        status, output = self.memuc_run(["-n", vm_name, "setconfigex", config_key, *config_value_args])
     else:
         msg = "Please specify either a vm index or a vm name"
         raise PyMemucIndexError(msg)

@@ -23,6 +23,8 @@ jobs:
         run: uv python install ${{ matrix.python-version }}
       - name: Install dependencies
         run: uv sync --group tests
+      - name: Run tests
+        run: uv run --no-sync python -m unittest discover -s tests -v
       - name: Check packaging
         run: |
           echo "Building packages"
