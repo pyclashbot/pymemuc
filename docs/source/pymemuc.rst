@@ -16,7 +16,7 @@ The ``PyMemuc`` module
 
 The ``ConfigKeys`` alias
 -----------------------------------
-.. autoclass:: pymemuc.types.ConfigKeys
+.. autoclass:: pymemuc._types.ConfigKeys
     :members:
     :undoc-members:
     :show-inheritance:
@@ -28,7 +28,7 @@ The ``ConfigKeys`` alias
 
 The ``VMInfo`` type
 -------------------
-.. autoclass:: pymemuc.types.VMInfo
+.. autoclass:: pymemuc._types.VMInfo
     :members:
     :undoc-members:
     :show-inheritance:
